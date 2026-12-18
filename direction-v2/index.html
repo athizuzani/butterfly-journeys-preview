@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en" class="no-js">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Butterfly Journeys | Cape Town</title>
+	<meta name="description" content="Butterfly Journeys: travel in Cape Town and the Cape Peninsula. Send an enquiry or chat on WhatsApp.">
+	<meta name="robots" content="noindex,nofollow">
+	<meta name="theme-color" content="#0B1418">
+	<script>
+		/* Runs before paint: mark JS on, and hold the hero closed only if motion is welcome. */
+		(function (d) {
+			var r = d.documentElement;
+			r.classList.remove('no-js');
+			r.classList.add('js');
+			if (window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				r.classList.add('intro-pending');
+				/* Safety net: if the motion script never runs, show everything. */
+				setTimeout(function () { if (!window.bjMotion) r.classList.remove('intro-pending'); }, 2500);
+			}
+		})(document);
+	</script>
+	<link rel="preload" href="fonts/bricolage-grotesque-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" href="fonts/geist-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="preload" as="image" href="img/fog-lions-head-cc0-hero-d.webp" media="(min-width: 768px)" fetchpriority="high">
+	<link rel="preload" as="image" href="img/fog-lions-head-cc0-hero-m.webp" media="(max-width: 767.98px)" fetchpriority="high">
+	<link rel="stylesheet" href="css/v2.css">
+</head>
+<body>
+	<a class="skip-link" href="#main">Skip to content</a>
+
+	<header class="site-header" data-header>
+		<div class="site-header__bar">
+			<a class="wordmark" href="#top" translate="no">Butterfly Journeys</a>
+			<div class="site-header__actions">
+				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+					<span data-menu-label>Menu</span>
+				</button>
+				<a class="btn btn--primary site-header__cta" href="#enquire">Plan your trip</a>
+			</div>
+		</div>
+
+		<nav class="site-menu" id="site-menu" aria-label="Main" hidden data-menu>
+			<ul class="site-menu__list">
+				<li><a href="#places">Places</a></li>
+				<li><a href="#enquire">Enquire</a></li>
+				<li><a href="#about">About</a></li>
+				<li><a href="#contact">Contact</a></li>
+			</ul>
+			<p class="site-menu__note">Tell us what you want to see in Cape Town.</p>
+		</nav>
+	</header>
+
+	<main id="main">
+		<section class="scene" id="top" data-scene aria-label="Cape Town">
+			<div class="layer layer--hero" data-layer="hero">
+				<div class="layer__media" data-media>
+					<picture>
+						<source media="(max-width: 767.98px)" srcset="img/fog-lions-head-cc0-hero-m.webp" width="1100" height="2381">
+						<img src="img/fog-lions-head-cc0-hero-d.webp" width="2400" height="1500" fetchpriority="high" decoding="async"
+							alt="Sunset behind a bank of fog rolling in below Lion’s Head, the dark peak rising on the right, with a pine tree in silhouette in the foreground.">
+					</picture>
+				</div>
+				<div class="layer__grade layer__grade--hero" aria-hidden="true"></div>
+				<div class="layer__text layer__text--hero" data-text>
+					<h1 class="hero-title" id="hero-title">
+						<span class="line"><span>The fog comes in.</span></span>
+						<span class="line line--offset"><span>Lion’s Head stays.</span></span>
+					</h1>
+					<div class="hero-lede" data-lede>
+						<p>Cape Town, from the first light on the mountain to the last on the bay. Tell us what you want to see.</p>
+						<a class="btn btn--primary" href="#enquire">Plan your trip</a>
+					</div>
+				</div>
+			</div>
+
+			<article class="layer layer--camps" id="places" data-layer="camps" aria-labelledby="camps-title">
+				<div class="layer__media" data-media>
+					<picture>
+						<source media="(max-width: 767.98px)" srcset="img/camps-bay-lions-head-ch1-m.webp" width="1100" height="1774">
+						<img src="img/camps-bay-lions-head-ch1-d.webp" width="2400" height="1500" loading="lazy" decoding="async"
+							alt="White sand at Camps Bay in evening light, with Lion’s Head rising behind the palm-lined seafront under clouds lit orange and gold.">
+					</picture>
+				</div>
+				<div class="layer__grade layer__grade--low" aria-hidden="true"></div>
+				<div class="layer__text" data-text>
+					<h2 class="chapter-title" id="camps-title"><span class="line"><span>Camps Bay,</span></span><span class="line"><span>under Lion’s Head.</span></span></h2>
+					<p class="chapter-line">Where the city runs out of road and into sand.</p>
+				</div>
+			</article>
+
+			<article class="layer layer--coast" data-layer="coast" aria-labelledby="coast-title">
+				<div class="layer__media" data-media>
+					<picture>
+						<source media="(max-width: 767.98px)" srcset="img/coast-dusk-ch2-m.webp" width="1100" height="1774">
+						<img src="img/coast-dusk-ch2-d.webp" width="2400" height="1500" loading="lazy" decoding="async"
+							alt="The Twelve Apostles mountains dropping to the Atlantic at dusk, Camps Bay below, with a band of orange light along the horizon.">
+					</picture>
+				</div>
+				<div class="layer__grade layer__grade--low" aria-hidden="true"></div>
+				<div class="layer__text layer__text--right" data-text>
+					<h2 class="chapter-title" id="coast-title"><span class="line"><span>South of the bay,</span></span><span class="line"><span>the Twelve Apostles.</span></span></h2>
+					<p class="chapter-line">A wall of sandstone, all the way down the Atlantic coast.</p>
+				</div>
+			</article>
+			<div class="scene__progress" aria-hidden="true"><span data-progress></span></div>
+		</section>
+
+		<section class="enquire" id="enquire" aria-labelledby="enquire-title">
+			<div class="enquire__grid">
+				<div class="enquire__media">
+					<picture>
+						<source media="(max-width: 767.98px)" srcset="img/camps-bay-dusk-enq-m.webp" width="1100" height="825">
+						<img src="img/camps-bay-dusk-enq-d.webp" width="1400" height="1474" loading="lazy" decoding="async"
+							alt="Camps Bay seen from the slopes above, with the last of the sun on the water and green fynbos in the foreground.">
+					</picture>
+				</div>
+
+				<div class="enquire__body">
+					<h2 class="enquire__title" id="enquire-title">Tell us what you’d like to see.</h2>
+					<p class="enquire__intro">Send your dates and group size. We’ll come back to you by email or WhatsApp.</p>
+
+					<form class="form" action="#" method="post" novalidate data-form>
+						<div class="form__row form__row--split">
+							<div class="field">
+								<label for="f-name">Name</label>
+								<input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="f-name-error">
+								<p class="field__error" id="f-name-error" hidden></p>
+							</div>
+							<div class="field">
+								<label for="f-email">Email</label>
+								<input id="f-email" name="email" type="email" autocomplete="email" inputmode="email" spellcheck="false" required aria-describedby="f-email-error">
+								<p class="field__error" id="f-email-error" hidden></p>
+							</div>
+						</div>
+						<div class="field">
+							<label for="f-dates">Travel dates</label>
+							<input id="f-dates" name="dates" type="text" autocomplete="off" aria-describedby="f-dates-help">
+							<p class="field__help" id="f-dates-help">Rough dates are fine, for example 12 to 18 March.</p>
+						</div>
+						<div class="field">
+							<label for="f-message">Message</label>
+							<textarea id="f-message" name="message" rows="4" autocomplete="off" aria-describedby="f-message-help"></textarea>
+							<p class="field__help" id="f-message-help">Group size, places you have in mind, anything we should know.</p>
+						</div>
+						<div class="field field--check">
+							<input id="f-consent" name="consent" type="checkbox" required aria-describedby="f-consent-error">
+							<label for="f-consent">I agree to my details being used to reply to this enquiry.</label>
+							<p class="field__error" id="f-consent-error" hidden></p>
+						</div>
+
+						<div class="form__actions">
+							<button class="btn btn--primary" type="submit">Send enquiry</button>
+							<a class="btn btn--secondary" href="https://wa.me/27000000000?text=Hi%20Butterfly%20Journeys%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener">Chat on WhatsApp</a>
+						</div>
+						<p class="form__status" role="status" aria-live="polite" tabindex="-1" data-form-status></p>
+					</form>
+				</div>
+			</div>
+		</section>
+	</main>
+
+	<footer class="site-footer">
+		<div class="wrap site-footer__inner">
+			<p class="site-footer__about" id="about"><span class="wordmark wordmark--small" translate="no">Butterfly Journeys</span> Travel in Cape Town and the Cape Peninsula.</p>
+			<p class="site-footer__contact" id="contact"><a href="https://wa.me/27000000000?text=Hi%20Butterfly%20Journeys%2C%20I%27d%20like%20to%20plan%20a%20trip." target="_blank" rel="noopener">Chat on WhatsApp</a></p>
+			<aside class="draft-notice" aria-label="Draft notice" data-draft>
+					<p>Visual direction draft v2. Placeholder photos and copy.</p>
+					<button type="button" class="draft-notice__close" data-draft-close>Hide</button>
+				</aside>
+			<p class="site-footer__credits">Photography: David East (CC0), Shelby Steward (CC BY 2.0), Nina R from Africa (CC BY 2.0), via Wikimedia Commons; cropped and colour graded. Placeholders until the client supplies their own photography.</p>
+		</div>
+	</footer>
+
+
+	<div class="grain" aria-hidden="true"></div>
+
+	<script src="vendor/gsap.min.js" defer></script>
+	<script src="vendor/ScrollTrigger.min.js" defer></script>
+	<script src="js/v2.js" defer></script>
+</body>
+</html>
