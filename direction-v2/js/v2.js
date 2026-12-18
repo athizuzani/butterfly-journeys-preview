@@ -163,7 +163,7 @@
 		gsap.set(plane, vars(V[0]));
 		gsap.set(stops.slice(1), { clipPath: FOLDED });
 		stops.slice(1).forEach(function (st) {
-			gsap.set(st.querySelector('.stop__media img'), { scale: 1.15 });
+			gsap.set(st.querySelector('.stop__media img, .stop__media svg'), { scale: 1.15 });
 			gsap.set(st.querySelectorAll('[data-body] > *'), { opacity: 0, y: 28 });
 		});
 		gsap.set(route, { strokeDashoffset: 1 });
@@ -181,7 +181,7 @@
 		// Stop 1: the camera drops from the overview onto Lion's Head.
 		cam(tl, 0, 1, 0.1, 1.2);
 		tl.to([pinEls[0], heads[0]], { '--seen': 1, '--cur': 1, duration: 0.5, ease: 'power2.out' }, 0.9)
-			.to(sec.querySelector('.stop__media img'), { scale: 1.06, duration: 1.8 }, 0);
+			.to(sec.querySelector('.stop__media img, .stop__media svg'), { scale: 1.06, duration: 1.8 }, 0);
 
 		// Stops 2 to 4: the route draws, the traveller runs it, the camera follows, the next photo opens.
 		for (var i = 1; i < stops.length; i++) {
@@ -195,7 +195,7 @@
 					.to(prev.querySelectorAll('[data-body] > *'), { opacity: 0, y: -22, duration: 0.5, stagger: 0.05, ease: 'power2.in' }, t)
 					.fromTo(st, { clipPath: FOLDED }, { clipPath: WINGS, duration: 0.5, ease: 'power2.in', immediateRender: false }, t + 0.2)
 					.to(st, { clipPath: FULL, duration: 0.7, ease: 'power2.out' }, t + 0.7)
-					.to(st.querySelector('.stop__media img'), { scale: 1, duration: 1.8 }, t + 0.2)
+					.to(st.querySelector('.stop__media img, .stop__media svg'), { scale: 1, duration: 1.8 }, t + 0.2)
 					.to(st.querySelectorAll('[data-body] > *'), { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, t + 1.2)
 					.to([pinEls[i], heads[i]], { '--seen': 1, '--cur': 1, duration: 0.5, ease: 'power2.out' }, t + 1.2);
 			})(i);
@@ -229,7 +229,7 @@
 		var track = sec && sec.querySelector('[data-track]');
 		if (!track) return;
 		var cards = gsap.utils.toArray(track.querySelectorAll('[data-trip]'));
-		var imgs = cards.map(function (c) { return c.querySelector('.trip__media img'); });
+		var imgs = cards.map(function (c) { return c.querySelector('.trip__media svg'); });
 		var dist = 0;
 		sec.classList.add('exp--pan');
 		gsap.set(cards, { transformPerspective: 1300 });

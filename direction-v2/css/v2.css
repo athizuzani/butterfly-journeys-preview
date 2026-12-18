@@ -551,5 +551,26 @@ figure { margin: 0; }
 	.itin--pinned .map__caption { left: 18px; right: auto; bottom: 10px; }
 	.map__label { font-size: 0.8125rem; padding: 6px 11px; }
 }
-.stop--end .stop__media { overflow: hidden; }
-.stop--end .stop__media picture { transform: scale(1.45); transform-origin: 92% 62%; }
+
+/* Photo-free fields: used where no verified photograph exists yet. */
+.stop__media { overflow: hidden; }
+.stop__media--field { background: radial-gradient(ellipse 90% 80% at 75% 80%, #1d4d58 0%, #0f2a31 55%, #0B1418 100%); }
+.stop__media--field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.field__rings circle { fill: none; stroke: rgba(201, 214, 212, 0.22); stroke-width: 1; }
+/* Different crops so each photo reads differently each time it returns. */
+.stop:nth-child(1) .stop__media picture { display: block; transform: scale(1.5); transform-origin: 80% 40%; }
+.stop:nth-child(2) .stop__media picture { display: block; transform: scale(1.35); transform-origin: 20% 70%; }
+.stop:nth-child(3) .stop__media picture { display: block; transform: scale(1.15); transform-origin: 10% 60%; }
+.stop:nth-child(3) .stop__media img { object-position: 6% 55%; }
+.trip__media--field { background: linear-gradient(180deg, #123039 0%, #1d4d58 100%); }
+.trip--half .trip__media--field { background: linear-gradient(180deg, #17353c 0%, #2b6572 100%); }
+.trip--full .trip__media--field { background: linear-gradient(180deg, #14323B 0%, #3b2f3a 70%, #7a3348 100%); }
+.trip--multi .trip__media--field { background: linear-gradient(180deg, #0F1F25 0%, #14323B 100%); }
+.trip--private .trip__media--field { background: linear-gradient(180deg, #0B1418 0%, #1d3a44 100%); }
+.trip__media--field svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.trip__media--field::after { display: none; }
+.trip__media--field .horizon { stroke: rgba(201, 214, 212, 0.35); stroke-width: 1; }
+.trip__media--field .arc { fill: none; stroke: rgba(201, 214, 212, 0.28); stroke-width: 2; stroke-linecap: round; stroke-dasharray: 2 7; }
+.trip__media--field .arc--lit { stroke: var(--foam); stroke-dasharray: none; stroke-width: 2.5; }
+.trip__media--field .sun { fill: #F0A35E; }
+.exp--pan .trip__media--field svg { transform: scale(1.12); }
