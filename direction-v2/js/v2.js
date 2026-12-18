@@ -18,6 +18,7 @@
 	setupMenu();
 	setupForm();
 	setupDraftNotice();
+	setupFaq();
 
 	var gsap = window.gsap;
 	var ScrollTrigger = window.ScrollTrigger;
@@ -278,6 +279,31 @@
 		return function () { gsap.set(cards, { clearProps: 'transform' }); };
 	});
 
+	/* Why us, reviews, FAQ: headings rise through their line masks once, as each section arrives. */
+	mm.add('(prefers-reduced-motion: no-preference)', function () {
+		[['[data-why]', '.why__title .line > span'], ['[data-rev]', '.rev__head .line > span'], ['[data-faq]', '.faq__head .line > span']].forEach(function (p) {
+			var sec = document.querySelector(p[0]);
+			if (!sec) return;
+			var lines = sec.querySelectorAll(p[1]);
+			gsap.set(lines, { yPercent: 105 });
+			ScrollTrigger.create({ trigger: sec, start: 'top 70%', once: true, onEnter: function () {
+				gsap.to(lines, { yPercent: 0, duration: 1.1, stagger: 0.12, ease: 'expo.out' });
+			} });
+		});
+		var slots = document.querySelectorAll('.rev__slot');
+		var copy = document.querySelector('.why__copy');
+		gsap.set(slots, { y: 36, opacity: 0 });
+		ScrollTrigger.create({ trigger: '.rev__slots', start: 'top 80%', once: true, onEnter: function () {
+			gsap.to(slots, { y: 0, opacity: 1, duration: 0.9, stagger: 0.12, ease: 'power3.out' });
+		} });
+		if (copy) {
+			gsap.set(copy, { y: 24, opacity: 0 });
+			ScrollTrigger.create({ trigger: copy, start: 'top 90%', once: true, onEnter: function () {
+				gsap.to(copy, { y: 0, opacity: 1, duration: 0.9, ease: 'power3.out' });
+			} });
+		}
+	});
+
 	/* ------------------------------------------------------------- Menu */
 
 	function setupMenu() {
@@ -376,6 +402,22 @@
 			status.focus();
 			form.reset();
 			checks.forEach(function (c) { c.el.removeAttribute('aria-invalid'); });
+		});
+	}
+
+	/* -------------------------------------------------------------- FAQ */
+
+	function setupFaq() {
+		var sec = document.querySelector('[data-faq]');
+		if (!sec) return;
+		sec.classList.add('faq--js');
+		sec.querySelectorAll('[data-faq-item]').forEach(function (item) {
+			var btn = item.querySelector('[data-faq-btn]');
+			btn.addEventListener('click', function () {
+				var open = !item.classList.contains('is-open');
+				item.classList.toggle('is-open', open);
+				btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+			});
 		});
 	}
 
