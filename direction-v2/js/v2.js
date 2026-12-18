@@ -38,6 +38,24 @@
 
 	var mm = gsap.matchMedia();
 
+	// Pin heads are flat HTML, placed over the 3D diagram by projecting an anchor in the plane to the screen.
+	var mapEl = document.querySelector('[data-map]');
+	var anchors = mapEl ? gsap.utils.toArray(mapEl.querySelectorAll('.map__anchor')) : [];
+	var heads = mapEl ? gsap.utils.toArray(mapEl.querySelectorAll('[data-head]')) : [];
+	function placeHeads() {
+		if (!mapEl) return;
+		var m = mapEl.getBoundingClientRect();
+		for (var i = 0; i < anchors.length; i++) {
+			var r = anchors[i].getBoundingClientRect();
+			heads[i].style.setProperty('--hx', (r.left + r.width / 2 - m.left).toFixed(1) + 'px');
+			heads[i].style.setProperty('--hy', (r.top + r.height / 2 - m.top).toFixed(1) + 'px');
+		}
+		mapEl.classList.add('map--placed');
+	}
+	placeHeads();
+	window.addEventListener('resize', placeHeads);
+	window.addEventListener('load', placeHeads);
+
 	mm.add('(prefers-reduced-motion: no-preference)', function () {
 		var scene = document.querySelector('[data-scene]');
 		var L = {
@@ -97,30 +115,167 @@
 	});
 
 
+	/* A day in Cape Town: the section pins, a tilted diagram of the Peninsula flies from stop to stop,
+	   and each stop's photograph opens through the wings behind it. */
 	mm.add('(prefers-reduced-motion: no-preference)', function () {
-		// Itinerary: the route line draws as you scroll, each stop lights up as it is reached.
-		var stops = document.querySelector('[data-stops]');
-		if (stops) {
-			stops.classList.add('stops--motion');
-			gsap.fromTo(document.querySelector('[data-fill]'), { scaleY: 0 }, {
-				scaleY: 1, ease: 'none',
-				scrollTrigger: { trigger: stops, start: 'top 65%', end: 'bottom 65%', scrub: 0.5 }
-			});
-			gsap.utils.toArray(stops.querySelectorAll('.stop')).forEach(function (stop) {
-				var node = stop.querySelector('.stop__node');
-				ScrollTrigger.create({ trigger: stop, start: 'top 65%', toggleClass: { targets: node, className: 'is-on' } });
-				gsap.from(stop.querySelectorAll('.stop__time, .stop__name, .stop__text'), {
-					y: 36, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out',
-					scrollTrigger: { trigger: stop, start: 'top 82%', once: true }
-				});
+		var sec = document.querySelector('[data-itin]');
+		if (!sec) return;
+		var stops = gsap.utils.toArray(sec.querySelectorAll('[data-stop]'));
+		var plane = sec.querySelector('[data-plane]');
+		var pinEls = gsap.utils.toArray(sec.querySelectorAll('[data-pin]'));
+		var route = sec.querySelector('[data-route]');
+		var dot = sec.querySelector('[data-traveller]');
+		var len = route.getTotalLength();
+
+		// Where each pin sits along the route, as a 0 to 1 fraction.
+		var frac = pinEls.map(function (pin) {
+			var x = +pin.dataset.px, y = +pin.dataset.py, best = 0, bd = 1e9;
+			for (var i = 0; i <= 300; i++) {
+				var pt = route.getPointAtLength(len * i / 300);
+				var d = (pt.x - x) * (pt.x - x) + (pt.y - y) * (pt.y - y);
+				if (d < bd) { bd = d; best = i / 300; }
+			}
+			return best;
+		});
+
+		// Camera: tilt, turn, zoom and where on the plane to look. tx/ty are percentages of the plane.
+		var V = [
+			{ rx: 50, rz: -12, s: 1.2, tx: 6, ty: 3 },
+			{ rx: 58, rz: -20, s: 2.4, tx: 9.4, ty: 20.7 },
+			{ rx: 60, rz: 12, s: 2.5, tx: 10, ty: 15 },
+			{ rx: 58, rz: -16, s: 2.4, tx: 10.6, ty: 1.3 },
+			{ rx: 56, rz: 14, s: 2.5, tx: 5.6, ty: -27 }
+		];
+		// The pins stand 46 units above the plane, which lifts them up the screen. Look slightly lower to compensate,
+		// and zoom less on a phone, where the map pane is short.
+		sec.classList.add('itin--pinned');
+		var H = mapEl.clientHeight || 600, small = window.innerWidth < 768;
+		V.forEach(function (v, i) {
+			if (i === 0) return;
+			v.ty += 0.8 * 100 * 46 * Math.tan(v.rx * Math.PI / 180) / H;
+			if (small) v.s *= 0.72;
+		});
+		var vars = function (v) { return { '--rx': v.rx, '--rz': v.rz, '--s': v.s, '--tx': v.tx, '--ty': v.ty }; };
+		var cam = function (tl, from, to, at, dur) {
+			tl.fromTo(plane, vars(V[from]), Object.assign(vars(V[to]), { duration: dur, ease: 'power2.inOut', immediateRender: false }), at);
+		};
+
+		gsap.set(plane, vars(V[0]));
+		gsap.set(stops.slice(1), { clipPath: FOLDED });
+		stops.slice(1).forEach(function (st) {
+			gsap.set(st.querySelector('.stop__media img'), { scale: 1.15 });
+			gsap.set(st.querySelectorAll('[data-body] > *'), { opacity: 0, y: 28 });
+		});
+		gsap.set(route, { strokeDashoffset: 1 });
+		var pt0 = route.getPointAtLength(0);
+		dot.setAttribute('cx', pt0.x); dot.setAttribute('cy', pt0.y);
+		var trav = { v: 0 };
+		var place = function () { var p = route.getPointAtLength(trav.v * len); dot.setAttribute('cx', p.x); dot.setAttribute('cy', p.y); };
+
+		var tl = gsap.timeline({
+			defaults: { ease: 'none' },
+			scrollTrigger: { trigger: sec, start: 'top top', end: '+=460%', pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
+				onToggle: function (self) { if (self.isActive) gsap.ticker.add(placeHeads); else gsap.ticker.remove(placeHeads); } }
+		});
+
+		// Stop 1: the camera drops from the overview onto Lion's Head.
+		cam(tl, 0, 1, 0.1, 1.2);
+		tl.to([pinEls[0], heads[0]], { '--seen': 1, '--cur': 1, duration: 0.5, ease: 'power2.out' }, 0.9)
+			.to(sec.querySelector('.stop__media img'), { scale: 1.06, duration: 1.8 }, 0);
+
+		// Stops 2 to 4: the route draws, the traveller runs it, the camera follows, the next photo opens.
+		for (var i = 1; i < stops.length; i++) {
+			(function (i) {
+				var t = 1.8 + (i - 1) * 2.5;
+				var prev = stops[i - 1], st = stops[i];
+				cam(tl, i, i + 1, t, 1.5);
+				tl.to(route, { strokeDashoffset: 1 - frac[i], duration: 1.5, ease: 'power2.inOut' }, t)
+					.to(trav, { v: frac[i], duration: 1.5, ease: 'power2.inOut', onUpdate: place }, t)
+					.to([pinEls[i - 1], heads[i - 1]], { '--cur': 0, duration: 0.4, ease: 'power2.out' }, t)
+					.to(prev.querySelectorAll('[data-body] > *'), { opacity: 0, y: -22, duration: 0.5, stagger: 0.05, ease: 'power2.in' }, t)
+					.fromTo(st, { clipPath: FOLDED }, { clipPath: WINGS, duration: 0.5, ease: 'power2.in', immediateRender: false }, t + 0.2)
+					.to(st, { clipPath: FULL, duration: 0.7, ease: 'power2.out' }, t + 0.7)
+					.to(st.querySelector('.stop__media img'), { scale: 1, duration: 1.8 }, t + 0.2)
+					.to(st.querySelectorAll('[data-body] > *'), { opacity: 1, y: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, t + 1.2)
+					.to([pinEls[i], heads[i]], { '--seen': 1, '--cur': 1, duration: 0.5, ease: 'power2.out' }, t + 1.2);
+			})(i);
+		}
+		tl.to({}, { duration: 0.8 });
+
+		// Pointer parallax: a small extra tilt on mice and trackpads.
+		var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+		var onMove = null;
+		if (finePointer) {
+			var qx = gsap.quickTo(plane, '--px', { duration: 0.9, ease: 'power3.out' });
+			var qy = gsap.quickTo(plane, '--py', { duration: 0.9, ease: 'power3.out' });
+			onMove = function (e) {
+				var r = sec.getBoundingClientRect();
+				qx(((e.clientX - r.left) / r.width - 0.5) * 6);
+				qy(((e.clientY - r.top) / r.height - 0.5) * -4);
+			};
+			sec.addEventListener('pointermove', onMove);
+		}
+
+		return function () {
+			sec.classList.remove('itin--pinned');
+			gsap.ticker.remove(placeHeads);
+			if (onMove) sec.removeEventListener('pointermove', onMove);
+		};
+	});
+
+	/* Choose your pace, wide screens: the section pins and the cards pan sideways, turning toward the centre like a coverflow. */
+	mm.add('(min-width: 900px) and (prefers-reduced-motion: no-preference)', function () {
+		var sec = document.querySelector('[data-exp]');
+		var track = sec && sec.querySelector('[data-track]');
+		if (!track) return;
+		var cards = gsap.utils.toArray(track.querySelectorAll('[data-trip]'));
+		var imgs = cards.map(function (c) { return c.querySelector('.trip__media img'); });
+		var dist = 0;
+		sec.classList.add('exp--pan');
+		gsap.set(cards, { transformPerspective: 1300 });
+
+		function measure() {
+			var vw = window.innerWidth;
+			cards.forEach(function (c) { c._cx = c.offsetLeft + c.offsetWidth / 2; });
+			dist = Math.max(0, track.scrollWidth - vw);
+			return dist;
+		}
+		function tilt() {
+			var x = gsap.getProperty(track, 'x') || 0, vw = window.innerWidth;
+			cards.forEach(function (c, i) {
+				var d = Math.max(-1.3, Math.min(1.3, (c._cx + x - vw / 2) / (vw / 2)));
+				var a = Math.abs(d);
+				gsap.set(c, { rotationY: d * -20, z: -a * 130, scale: 1 - a * 0.05 });
+				gsap.set(imgs[i], { x: d * -34 });
 			});
 		}
-		// Experiences: rows rise in one after another.
-		var rows = gsap.utils.toArray('[data-exp] .exp-row');
-		if (rows.length) {
-			gsap.from(rows, { y: 48, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out', clearProps: 'transform,opacity',
-				scrollTrigger: { trigger: '[data-exp]', start: 'top 82%', once: true } });
-		}
+		measure();
+		gsap.to(track, {
+			x: function () { return -measure(); }, ease: 'none',
+			scrollTrigger: { trigger: sec, start: 'top top', end: function () { return '+=' + Math.round(measure() * 1.6); }, pin: true, scrub: 0.6, anticipatePin: 1, invalidateOnRefresh: true, onUpdate: tilt, onRefresh: tilt }
+		});
+		tilt();
+
+		return function () {
+			sec.classList.remove('exp--pan');
+			gsap.set(cards, { clearProps: 'all' });
+			gsap.set(imgs, { clearProps: 'all' });
+			gsap.set(track, { clearProps: 'all' });
+		};
+	});
+
+	/* Choose your pace, phones: cards stack, each one settling back as the next slides over it. */
+	mm.add('(max-width: 899.98px) and (prefers-reduced-motion: no-preference)', function () {
+		var cards = gsap.utils.toArray('[data-trip]');
+		cards.forEach(function (card, i) {
+			var next = cards[i + 1];
+			if (!next) return;
+			gsap.to(card, {
+				scale: 0.94, ease: 'none',
+				scrollTrigger: { trigger: next, start: 'top bottom', end: 'top 25%', scrub: true }
+			});
+		});
+		return function () { gsap.set(cards, { clearProps: 'transform' }); };
 	});
 
 	/* ------------------------------------------------------------- Menu */

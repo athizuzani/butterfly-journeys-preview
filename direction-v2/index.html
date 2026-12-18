@@ -119,83 +119,167 @@
 			<div class="scene__progress" aria-hidden="true"><span data-progress></span></div>
 		</section>
 
-		<section class="itin" id="itinerary" aria-labelledby="itin-title">
-			<div class="wrap itin__grid">
+		<section class="itin" id="itinerary" aria-labelledby="itin-title" data-itin>
+			<div class="itin__panel">
 				<div class="itin__head">
-					<p class="chip"><span class="chip__dot" aria-hidden="true"></span>Sample itinerary, placeholder</p>
-					<h2 class="display" id="itin-title"><span class="line"><span>A day</span></span><span class="line line--light"><span>in Cape Town.</span></span></h2>
-					<p class="itin__lede">One way a day could run, from first light on the mountain to the far end of the Peninsula. The stops and order are an example, to be replaced with the client’s own routes.</p>
-					<p class="itin__note">Route line is a diagram, not a map.</p>
+					<h2 class="display display--md" id="itin-title"><span class="line"><span>A day</span></span><span class="line line--light"><span>in Cape Town.</span></span></h2>
+					<p class="itin__lede">One way a day could run, from first light on the mountain to the far end of the Peninsula. A sample, with placeholder stops.</p>
 				</div>
 
-				<div class="stops-wrap">
-				<span class="stops__fill" aria-hidden="true" data-fill></span>
-				<ol class="stops" data-stops>
-					<li class="stop">
-						<span class="stop__node" aria-hidden="true">01</span>
-						<p class="stop__time">First light</p>
-						<h3 class="stop__name">Lion’s Head</h3>
-						<p class="stop__text">A steep peak between Table Mountain and the Atlantic coast, climbed for the sunrise.</p>
-					</li>
-					<li class="stop">
-						<span class="stop__node" aria-hidden="true">02</span>
-						<p class="stop__time">Morning</p>
-						<h3 class="stop__name">Camps Bay</h3>
-						<p class="stop__text">White sand and a palm-lined seafront, with the mountains behind.</p>
-					</li>
-					<li class="stop">
-						<span class="stop__node" aria-hidden="true">03</span>
-						<p class="stop__time">Afternoon</p>
-						<h3 class="stop__name">Chapman’s Peak</h3>
-						<p class="stop__text">A coast road cut into the cliffs above the sea, south of Hout Bay.</p>
-					</li>
-					<li class="stop">
-						<span class="stop__node" aria-hidden="true">04</span>
-						<p class="stop__time">Late afternoon</p>
-						<h3 class="stop__name">Cape Point</h3>
-						<p class="stop__text">The rocky headland at the southern tip of the Cape Peninsula.</p>
-					</li>
-				</ol>
+				<div class="map" aria-hidden="true" data-map>
+					<svg class="map__defs" width="0" height="0" focusable="false"><defs>
+						<path id="bj-pen" d="M-500 -500 H500 V56 L100 56 C90 57 76 58 66 61 C63 66 62 72 61 77 C60 83 58 86 55 90 C52 97 50 104 47 110 C46 114 44 118 41 119 C38 118 36 114 33 108 C30 102 27 98 26 92 C24 86 25 82 27 78 C31 75 35 73 33 69 C31 66 27 63 28 59 C32 57 36 55 33 52 C30 49 27 46 28 42 C30 38 31 34 31 30 C30 26 30 22 26 18 C22 14 16 8 10 0 L-6 -90 Z"/>
+					</defs></svg>
+					<div class="map__cam">
+						<div class="map__plane" data-plane>
+							<svg class="map__layer" style="--z:0" viewBox="-30 -20 160 175">
+								<g class="map__grid">
+									<path d="M-110 -20V155M-90 -20V155M-70 -20V155M-50 -20V155M-30 -20V155M-10 -20V155M10 -20V155M30 -20V155M50 -20V155M70 -20V155M90 -20V155M110 -20V155M130 -20V155M150 -20V155M170 -20V155M190 -20V155"/>
+									<path d="M-110 -20H190M-110 0H190M-110 20H190M-110 40H190M-110 60H190M-110 80H190M-110 100H190M-110 120H190M-110 140H190M-110 160H190"/>
+								</g>
+								<use href="#bj-pen" class="map__halo"/>
+								<text class="map__sea" x="-24" y="84">Atlantic Ocean</text>
+								<text class="map__sea" x="74" y="100">False Bay</text>
+							</svg>
+							<svg class="map__layer" style="--z:4" viewBox="-30 -20 160 175"><use href="#bj-pen" class="map__side map__side--1"/></svg>
+							<svg class="map__layer" style="--z:8" viewBox="-30 -20 160 175"><use href="#bj-pen" class="map__side map__side--2"/></svg>
+							<svg class="map__layer" style="--z:12" viewBox="-30 -20 160 175"><use href="#bj-pen" class="map__land"/></svg>
+							<svg class="map__layer" style="--z:22" viewBox="-30 -20 160 175"><path class="map__ridge map__ridge--1" d="M38 24C46 22 52 30 51 42C50 56 54 66 52 80C50 94 46 102 44 104C40 98 40 84 41 70C42 58 38 52 38 44C37 36 34 28 38 24Z"/></svg>
+							<svg class="map__layer" style="--z:32" viewBox="-30 -20 160 175"><path class="map__ridge map__ridge--2" d="M40 30C45 29 48 35 47 44C46 54 48 64 47 76C45 86 43 92 43 94C42 84 42 72 43 62C44 52 41 46 41 40C40 36 38 32 40 30Z"/></svg>
+							<svg class="map__layer" style="--z:42" viewBox="-30 -20 160 175"><path class="map__ridge map__ridge--3" d="M39 32C43 31 45 35 44 40C42 43 40 42 39 38Z"/></svg>
+							<svg class="map__layer" style="--z:46" viewBox="-30 -20 160 175">
+								<path class="map__route-base" pathLength="1" d="M35 26C38 29 36 33 34 36C31 44 36 52 33 60C37 68 42 78 41 90C40 100 41 108 41 116"/>
+								<path class="map__route" pathLength="1" data-route d="M35 26C38 29 36 33 34 36C31 44 36 52 33 60C37 68 42 78 41 90C40 100 41 108 41 116"/>
+								<circle class="map__traveller" data-traveller cx="35" cy="26" r="1.7"/>
+							</svg>
+							<span class="map__pin" style="--x:40.6%;--y:26.3%" data-pin data-px="35" data-py="26"><i class="map__stem"></i><i class="map__ring"></i><i class="map__anchor"></i></span>
+							<span class="map__pin" style="--x:40%;--y:32%" data-pin data-px="34" data-py="36"><i class="map__stem"></i><i class="map__ring"></i><i class="map__anchor"></i></span>
+							<span class="map__pin" style="--x:39.4%;--y:45.7%" data-pin data-px="33" data-py="60"><i class="map__stem"></i><i class="map__ring"></i><i class="map__anchor"></i></span>
+							<span class="map__pin" style="--x:44.4%;--y:77.7%" data-pin data-px="41" data-py="116"><i class="map__stem"></i><i class="map__ring"></i><i class="map__anchor"></i></span>
+						</div>
+					</div>
+					<div class="map__heads">
+						<span class="map__head" data-head><b class="map__dot">1</b><em class="map__label">Lion’s Head</em></span>
+						<span class="map__head" data-head><b class="map__dot">2</b><em class="map__label">Camps Bay</em></span>
+						<span class="map__head" data-head><b class="map__dot">3</b><em class="map__label">Chapman’s Peak</em></span>
+						<span class="map__head" data-head><b class="map__dot">4</b><em class="map__label">Cape Point</em></span>
+					</div>
+					<p class="map__caption">Diagram, not a map.</p>
+				</div>
+
+				<div class="itin__stops">
+					<article class="stop" aria-labelledby="stop-1" data-stop>
+						<div class="stop__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/fog-lions-head-cc0-hero-m.webp" width="1100" height="2381">
+							<img src="img/fog-lions-head-cc0-hero-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="stop__body" data-body>
+							<p class="stop__time">First light</p>
+							<h3 class="stop__name" id="stop-1">Lion’s Head</h3>
+							<p class="stop__text">A steep peak between Table Mountain and the Atlantic coast, climbed for the sunrise.</p>
+						</div>
+					</article>
+					<article class="stop" aria-labelledby="stop-2" data-stop>
+						<div class="stop__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/camps-bay-lions-head-ch1-m.webp" width="1100" height="1774">
+							<img src="img/camps-bay-lions-head-ch1-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="stop__body" data-body>
+							<p class="stop__time">Morning</p>
+							<h3 class="stop__name" id="stop-2">Camps Bay</h3>
+							<p class="stop__text">White sand and a palm-lined seafront, with the mountains behind.</p>
+						</div>
+					</article>
+					<article class="stop" aria-labelledby="stop-3" data-stop>
+						<div class="stop__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/coast-dusk-ch2-m.webp" width="1100" height="1774">
+							<img src="img/coast-dusk-ch2-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="stop__body" data-body>
+							<p class="stop__time">Afternoon</p>
+							<h3 class="stop__name" id="stop-3">Chapman’s Peak</h3>
+							<p class="stop__text">A coast road cut into the cliffs above the sea, south of Hout Bay.</p>
+						</div>
+					</article>
+					<article class="stop stop--end" aria-labelledby="stop-4" data-stop>
+						<div class="stop__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/coast-dusk-ch2-m.webp" width="1100" height="1774">
+							<img src="img/coast-dusk-ch2-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="stop__body" data-body>
+							<p class="stop__time">Late afternoon</p>
+							<h3 class="stop__name" id="stop-4">Cape Point</h3>
+							<p class="stop__text">The rocky headland at the southern tip of the Cape Peninsula.</p>
+						</div>
+					</article>
 				</div>
 			</div>
 		</section>
 
-		<section class="exp" id="experiences" aria-labelledby="exp-title">
-			<div class="wrap">
+		<section class="exp" id="experiences" aria-labelledby="exp-title" data-exp>
+			<div class="exp__stage">
 				<div class="exp__head">
-					<p class="chip"><span class="chip__dot" aria-hidden="true"></span>Placeholder trip types and prices</p>
-					<h2 class="display" id="exp-title"><span class="line"><span>Choose your pace.</span></span><span class="line line--light"><span>We plan the rest.</span></span></h2>
+					<h2 class="display display--md" id="exp-title"><span class="line"><span>Choose your pace.</span></span><span class="line line--light"><span>We plan the rest.</span></span></h2>
+					<p class="exp__note">Trip types and prices are placeholders until the client confirms them.</p>
 				</div>
-				<ul class="exp__list" data-exp>
-					<li class="exp-row">
-						<span class="exp-row__n" aria-hidden="true">01</span>
-						<h3 class="exp-row__name">Half-day</h3>
-						<p class="exp-row__text">A shorter outing built around one or two places, with time to linger.</p>
-						<p class="exp-row__price"><span>from</span> R&#8212;</p>
-						<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the half-day trip">Ask about this</a>
-					</li>
-					<li class="exp-row">
-						<span class="exp-row__n" aria-hidden="true">02</span>
-						<h3 class="exp-row__name">Full-day</h3>
-						<p class="exp-row__text">A full day on the Peninsula: mountain, coast and the long drive between.</p>
-						<p class="exp-row__price"><span>from</span> R&#8212;</p>
-						<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the full-day trip">Ask about this</a>
-					</li>
-					<li class="exp-row">
-						<span class="exp-row__n" aria-hidden="true">03</span>
-						<h3 class="exp-row__name">Multi-day</h3>
-						<p class="exp-row__text">Several days to cover the city, the coast and what lies beyond.</p>
-						<p class="exp-row__price"><span>from</span> R&#8212;</p>
-						<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the multi-day trip">Ask about this</a>
-					</li>
-					<li class="exp-row exp-row--lead">
-						<span class="exp-row__n" aria-hidden="true">04</span>
-						<h3 class="exp-row__name">Private</h3>
-						<p class="exp-row__text">Your own plan at your own pace. Tell us what matters and we shape the days around it.</p>
-						<p class="exp-row__price"><span>from</span> R&#8212;</p>
-						<a class="btn btn--primary" href="#enquire" aria-label="Ask about a private trip">Ask about this</a>
-					</li>
-				</ul>
+				<div class="exp__track" data-track>
+					<article class="trip trip--half" aria-labelledby="trip-half" data-trip>
+						<div class="trip__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/camps-bay-lions-head-ch1-m.webp" width="1100" height="1774">
+							<img src="img/camps-bay-lions-head-ch1-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="trip__body">
+							<h3 class="trip__name" id="trip-half">Half-day</h3>
+							<p class="trip__text">A shorter outing built around one or two places, with time to linger.</p>
+							<div class="trip__foot">
+								<p class="trip__price"><span>from</span> R&#8212;</p>
+								<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the half-day trip">Ask about this</a>
+							</div>
+						</div>
+					</article>
+					<article class="trip trip--full" aria-labelledby="trip-full" data-trip>
+						<div class="trip__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/coast-dusk-ch2-m.webp" width="1100" height="1774">
+							<img src="img/coast-dusk-ch2-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="trip__body">
+							<h3 class="trip__name" id="trip-full">Full-day</h3>
+							<p class="trip__text">A full day on the Peninsula: mountain, coast and the long drive between.</p>
+							<div class="trip__foot">
+								<p class="trip__price"><span>from</span> R&#8212;</p>
+								<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the full-day trip">Ask about this</a>
+							</div>
+						</div>
+					</article>
+					<article class="trip trip--multi" aria-labelledby="trip-multi" data-trip>
+						<div class="trip__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/fog-lions-head-cc0-hero-m.webp" width="1100" height="2381">
+							<img src="img/fog-lions-head-cc0-hero-d.webp" width="2400" height="1500" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="trip__body">
+							<h3 class="trip__name" id="trip-multi">Multi-day</h3>
+							<p class="trip__text">Several days to cover the city, the coast and what lies beyond.</p>
+							<div class="trip__foot">
+								<p class="trip__price"><span>from</span> R&#8212;</p>
+								<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the multi-day trip">Ask about this</a>
+							</div>
+						</div>
+					</article>
+					<article class="trip trip--private" aria-labelledby="trip-private" data-trip>
+						<div class="trip__media" aria-hidden="true"><picture>
+							<source media="(max-width: 767.98px)" srcset="img/camps-bay-dusk-enq-m.webp" width="1100" height="825">
+							<img src="img/camps-bay-dusk-enq-d.webp" width="1400" height="1474" loading="lazy" decoding="async" alt="">
+						</picture></div>
+						<div class="trip__body">
+							<h3 class="trip__name" id="trip-private">Private</h3>
+							<p class="trip__text">Your own plan at your own pace. Tell us what matters and we shape the days around it.</p>
+							<div class="trip__foot">
+								<p class="trip__price"><span>from</span> R&#8212;</p>
+								<a class="btn btn--primary" href="#enquire" aria-label="Ask about a private trip">Ask about this</a>
+							</div>
+						</div>
+					</article>
+				</div>
 			</div>
 		</section>
 
