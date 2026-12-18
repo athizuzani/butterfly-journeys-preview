@@ -34,9 +34,9 @@
 			<a class="wordmark" href="#top" translate="no">Butterfly Journeys</a>
 			<nav class="site-nav" aria-label="Main">
 				<a href="#places">Places</a>
+				<a href="#itinerary">Itinerary</a>
+				<a href="#experiences">Experiences</a>
 				<a href="#enquire">Enquire</a>
-				<a href="#about">About</a>
-				<a href="#contact">Contact</a>
 			</nav>
 			<div class="site-header__actions">
 				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
@@ -49,6 +49,8 @@
 		<nav class="site-menu" id="site-menu" aria-label="Menu" hidden data-menu>
 			<ul class="site-menu__list">
 				<li><a href="#places">Places</a></li>
+				<li><a href="#itinerary">Itinerary</a></li>
+				<li><a href="#experiences">Experiences</a></li>
 				<li><a href="#enquire">Enquire</a></li>
 				<li><a href="#about">About</a></li>
 				<li><a href="#contact">Contact</a></li>
@@ -115,6 +117,86 @@
 				</div>
 			</article>
 			<div class="scene__progress" aria-hidden="true"><span data-progress></span></div>
+		</section>
+
+		<section class="itin" id="itinerary" aria-labelledby="itin-title">
+			<div class="wrap itin__grid">
+				<div class="itin__head">
+					<p class="chip"><span class="chip__dot" aria-hidden="true"></span>Sample itinerary, placeholder</p>
+					<h2 class="display" id="itin-title"><span class="line"><span>A day</span></span><span class="line line--light"><span>in Cape Town.</span></span></h2>
+					<p class="itin__lede">One way a day could run, from first light on the mountain to the far end of the Peninsula. The stops and order are an example, to be replaced with the client’s own routes.</p>
+					<p class="itin__note">Route line is a diagram, not a map.</p>
+				</div>
+
+				<div class="stops-wrap">
+				<span class="stops__fill" aria-hidden="true" data-fill></span>
+				<ol class="stops" data-stops>
+					<li class="stop">
+						<span class="stop__node" aria-hidden="true">01</span>
+						<p class="stop__time">First light</p>
+						<h3 class="stop__name">Lion’s Head</h3>
+						<p class="stop__text">A steep peak between Table Mountain and the Atlantic coast, climbed for the sunrise.</p>
+					</li>
+					<li class="stop">
+						<span class="stop__node" aria-hidden="true">02</span>
+						<p class="stop__time">Morning</p>
+						<h3 class="stop__name">Camps Bay</h3>
+						<p class="stop__text">White sand and a palm-lined seafront, with the mountains behind.</p>
+					</li>
+					<li class="stop">
+						<span class="stop__node" aria-hidden="true">03</span>
+						<p class="stop__time">Afternoon</p>
+						<h3 class="stop__name">Chapman’s Peak</h3>
+						<p class="stop__text">A coast road cut into the cliffs above the sea, south of Hout Bay.</p>
+					</li>
+					<li class="stop">
+						<span class="stop__node" aria-hidden="true">04</span>
+						<p class="stop__time">Late afternoon</p>
+						<h3 class="stop__name">Cape Point</h3>
+						<p class="stop__text">The rocky headland at the southern tip of the Cape Peninsula.</p>
+					</li>
+				</ol>
+				</div>
+			</div>
+		</section>
+
+		<section class="exp" id="experiences" aria-labelledby="exp-title">
+			<div class="wrap">
+				<div class="exp__head">
+					<p class="chip"><span class="chip__dot" aria-hidden="true"></span>Placeholder trip types and prices</p>
+					<h2 class="display" id="exp-title"><span class="line"><span>Choose your pace.</span></span><span class="line line--light"><span>We plan the rest.</span></span></h2>
+				</div>
+				<ul class="exp__list" data-exp>
+					<li class="exp-row">
+						<span class="exp-row__n" aria-hidden="true">01</span>
+						<h3 class="exp-row__name">Half-day</h3>
+						<p class="exp-row__text">A shorter outing built around one or two places, with time to linger.</p>
+						<p class="exp-row__price"><span>from</span> R&#8212;</p>
+						<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the half-day trip">Ask about this</a>
+					</li>
+					<li class="exp-row">
+						<span class="exp-row__n" aria-hidden="true">02</span>
+						<h3 class="exp-row__name">Full-day</h3>
+						<p class="exp-row__text">A full day on the Peninsula: mountain, coast and the long drive between.</p>
+						<p class="exp-row__price"><span>from</span> R&#8212;</p>
+						<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the full-day trip">Ask about this</a>
+					</li>
+					<li class="exp-row">
+						<span class="exp-row__n" aria-hidden="true">03</span>
+						<h3 class="exp-row__name">Multi-day</h3>
+						<p class="exp-row__text">Several days to cover the city, the coast and what lies beyond.</p>
+						<p class="exp-row__price"><span>from</span> R&#8212;</p>
+						<a class="btn btn--secondary" href="#enquire" aria-label="Ask about the multi-day trip">Ask about this</a>
+					</li>
+					<li class="exp-row exp-row--lead">
+						<span class="exp-row__n" aria-hidden="true">04</span>
+						<h3 class="exp-row__name">Private</h3>
+						<p class="exp-row__text">Your own plan at your own pace. Tell us what matters and we shape the days around it.</p>
+						<p class="exp-row__price"><span>from</span> R&#8212;</p>
+						<a class="btn btn--primary" href="#enquire" aria-label="Ask about a private trip">Ask about this</a>
+					</li>
+				</ul>
+			</div>
 		</section>
 
 		<section class="enquire" id="enquire" aria-labelledby="enquire-title">

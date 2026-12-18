@@ -96,6 +96,33 @@
 		return function () { scene.classList.remove('scene--pinned'); };
 	});
 
+
+	mm.add('(prefers-reduced-motion: no-preference)', function () {
+		// Itinerary: the route line draws as you scroll, each stop lights up as it is reached.
+		var stops = document.querySelector('[data-stops]');
+		if (stops) {
+			stops.classList.add('stops--motion');
+			gsap.fromTo(document.querySelector('[data-fill]'), { scaleY: 0 }, {
+				scaleY: 1, ease: 'none',
+				scrollTrigger: { trigger: stops, start: 'top 65%', end: 'bottom 65%', scrub: 0.5 }
+			});
+			gsap.utils.toArray(stops.querySelectorAll('.stop')).forEach(function (stop) {
+				var node = stop.querySelector('.stop__node');
+				ScrollTrigger.create({ trigger: stop, start: 'top 65%', toggleClass: { targets: node, className: 'is-on' } });
+				gsap.from(stop.querySelectorAll('.stop__time, .stop__name, .stop__text'), {
+					y: 36, opacity: 0, duration: 0.9, stagger: 0.1, ease: 'expo.out',
+					scrollTrigger: { trigger: stop, start: 'top 82%', once: true }
+				});
+			});
+		}
+		// Experiences: rows rise in one after another.
+		var rows = gsap.utils.toArray('[data-exp] .exp-row');
+		if (rows.length) {
+			gsap.from(rows, { y: 48, opacity: 0, duration: 0.9, stagger: 0.12, ease: 'expo.out', clearProps: 'transform,opacity',
+				scrollTrigger: { trigger: '[data-exp]', start: 'top 82%', once: true } });
+		}
+	});
+
 	/* ------------------------------------------------------------- Menu */
 
 	function setupMenu() {
