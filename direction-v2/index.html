@@ -32,6 +32,12 @@
 	<header class="site-header" data-header>
 		<div class="site-header__bar">
 			<a class="wordmark" href="#top" translate="no">Butterfly Journeys</a>
+			<nav class="site-nav" aria-label="Main">
+				<a href="#places">Places</a>
+				<a href="#enquire">Enquire</a>
+				<a href="#about">About</a>
+				<a href="#contact">Contact</a>
+			</nav>
 			<div class="site-header__actions">
 				<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
 					<span data-menu-label>Menu</span>
@@ -40,7 +46,7 @@
 			</div>
 		</div>
 
-		<nav class="site-menu" id="site-menu" aria-label="Main" hidden data-menu>
+		<nav class="site-menu" id="site-menu" aria-label="Menu" hidden data-menu>
 			<ul class="site-menu__list">
 				<li><a href="#places">Places</a></li>
 				<li><a href="#enquire">Enquire</a></li>
@@ -63,9 +69,10 @@
 				</div>
 				<div class="layer__grade layer__grade--hero" aria-hidden="true"></div>
 				<div class="layer__text layer__text--hero" data-text>
+					<p class="chip"><span class="chip__dot" aria-hidden="true"></span>Cape Town</p>
 					<h1 class="hero-title" id="hero-title">
 						<span class="line"><span>The fog comes in.</span></span>
-						<span class="line line--offset"><span>Lion’s Head stays.</span></span>
+						<span class="line line--light"><span>Lion’s Head stays.</span></span>
 					</h1>
 					<div class="hero-lede" data-lede>
 						<p>Cape Town, from the first light on the mountain to the last on the bay. Tell us what you want to see.</p>
@@ -83,8 +90,10 @@
 					</picture>
 				</div>
 				<div class="layer__grade layer__grade--low" aria-hidden="true"></div>
+				<div class="layer__ghost" aria-hidden="true">01</div>
 				<div class="layer__text" data-text>
-					<h2 class="chapter-title" id="camps-title"><span class="line"><span>Camps Bay,</span></span><span class="line"><span>under Lion’s Head.</span></span></h2>
+					<p class="chip chip--num"><span class="chip__n" aria-hidden="true">01</span>Camps Bay</p>
+					<h2 class="chapter-title" id="camps-title"><span class="line"><span>Camps Bay,</span></span><span class="line line--light"><span>under Lion’s Head.</span></span></h2>
 					<p class="chapter-line">Where the city runs out of road and into sand.</p>
 				</div>
 			</article>
@@ -98,8 +107,10 @@
 					</picture>
 				</div>
 				<div class="layer__grade layer__grade--low" aria-hidden="true"></div>
+				<div class="layer__ghost" aria-hidden="true">02</div>
 				<div class="layer__text layer__text--right" data-text>
-					<h2 class="chapter-title" id="coast-title"><span class="line"><span>South of the bay,</span></span><span class="line"><span>the Twelve Apostles.</span></span></h2>
+					<p class="chip chip--num"><span class="chip__n" aria-hidden="true">02</span>The coast</p>
+					<h2 class="chapter-title" id="coast-title"><span class="line"><span>South of the bay,</span></span><span class="line line--light"><span>the Twelve Apostles.</span></span></h2>
 					<p class="chapter-line">A wall of sandstone, all the way down the Atlantic coast.</p>
 				</div>
 			</article>

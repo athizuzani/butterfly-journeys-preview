@@ -52,7 +52,7 @@
 
 		// Pinned mode: the three chapters stack and the scroll drives the transitions.
 		scene.classList.add('scene--pinned');
-		[L.camps, L.coast].forEach(function (l) { gsap.set(l, { clipPath: FOLDED }); gsap.set(lines(l), { yPercent: 110 }); gsap.set(l.querySelector('.chapter-line'), { opacity: 0, y: 24 }); });
+		[L.camps, L.coast].forEach(function (l) { gsap.set(l, { clipPath: FOLDED }); gsap.set(lines(l), { yPercent: 110 }); gsap.set(l.querySelectorAll('.chapter-line, .chip'), { opacity: 0, y: 24 }); });
 		gsap.set(img(L.camps), { scale: 1.3 });
 		gsap.set(img(L.coast), { scale: 1.3 });
 
@@ -81,14 +81,14 @@
 			.to(L.camps, { clipPath: FULL, duration: 0.7, ease: 'power2.out' }, 0.95)
 			.to(img(L.camps), { scale: 1, duration: 1.6 }, 0.45)
 			.to(lines(L.camps), { yPercent: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, 1.4)
-			.to(L.camps.querySelector('.chapter-line'), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 1.75)
+			.to(L.camps.querySelectorAll('.chapter-line, .chip'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' }, 1.4)
 		// hold, then type leaves upward as the coast opens.
 			.to(L.camps.querySelector('[data-text]'), { yPercent: -16, opacity: 0, duration: 0.6 }, 2.55)
 			.fromTo(L.coast, { clipPath: FOLDED }, { clipPath: WINGS, duration: 0.5, ease: 'power2.in' }, 2.5)
 			.to(L.coast, { clipPath: FULL, duration: 0.7, ease: 'power2.out' }, 3.0)
 			.to(img(L.coast), { scale: 1, duration: 1.6 }, 2.5)
 			.to(lines(L.coast), { yPercent: 0, duration: 0.6, stagger: 0.1, ease: 'power3.out' }, 3.45)
-			.to(L.coast.querySelector('.chapter-line'), { opacity: 1, y: 0, duration: 0.5, ease: 'power2.out' }, 3.8)
+			.to(L.coast.querySelectorAll('.chapter-line, .chip'), { opacity: 1, y: 0, duration: 0.5, stagger: 0.12, ease: 'power2.out' }, 3.45)
 			.to({}, { duration: 0.6 }, 4.1)
 			.to(progress, { scaleX: 1, duration: tl_total(), ease: 'none' }, 0);
 		function tl_total() { return 4.7; }
@@ -134,6 +134,7 @@
 		}
 
 		btn.addEventListener('click', function () { if (isOpen) close(true); else open(); });
+		window.matchMedia('(min-width: 768px)').addEventListener('change', function (e) { if (e.matches && isOpen) close(false); });
 		links.forEach(function (a) { a.addEventListener('click', function () { close(false); }); });
 
 		document.addEventListener('keydown', function (e) {
